@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Se Liga Floripa — Portal • Rádio • Podcast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4f7fb; 
+      --card:#ffffff; 
+      --text:#0f172a; 
+      --muted:#64748b; 
+      --brand:#2563eb; /* azul */
+      --brand-2:#22c55e; /* verde */
+      --shadow:0 8px 24px rgba(15,23,42,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Header */
+    .header{background:linear-gradient(180deg,#0ea5e9 0%, #2563eb 60%);color:#fff}
+    .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:44px;height:44px;border-radius:10px;background:#fff;object-fit:cover}
+    .brand h1{font-size:clamp(18px,2.5vw,28px);margin:0;font-weight:800;letter-spacing:.3px}
+    .tag{opacity:.85;font-weight:500;font-size:13px;margin-top:2px}
+
+    .nav{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 16px}
+    .nav a{padding:10px 14px;border-radius:999px;color:#eaf2ff;border:1px solid rgba(255,255,255,.2);backdrop-filter:saturate(140%) blur(2px)}
+    .nav a.active,.nav a:hover{background:#fff;color:#0f172a}
+
+    /* Layout */
+    .grid{display:grid;gap:22px;grid-template-columns:1fr; padding:26px 0}
+    @media(min-width:900px){.grid{grid-template-columns:2fr 1fr}}
+
+    /* Cards */
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card.pad{padding:18px}
+    .card h3{margin:.1rem 0 .35rem;font-size:18px;line-height:1.25}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* News */
+    .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .tools input[type="search"]{flex:1;min-width:180px;padding:12px 14px;border-radius:12px;border:1px solid #e5e7eb;outline:none}
+    .tools select{padding:12px 14px;border-radius:12px;border:1px solid #e5e7eb}
+
+    .news-grid{display:grid;gap:18px;grid-template-columns:1fr}
+    @media(min-width:680px){.news-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1024px){.news-grid{grid-template-columns:repeat(3,1fr)}}
+
+    .news-card{display:flex;flex-direction:column;overflow:hidden}
+    .news-thumb{height:160px;background:#e2e8f0;position:relative}
+    .news-thumb .badge{position:absolute;left:12px;top:12px;background:#fff;color:#0f172a;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600;box-shadow:var(--shadow)}
+    .news-body{padding:16px}
+    .meta{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:12px;margin-top:8px}
+
+    /* Sidebar widgets */
+    .radio{display:grid;gap:10px}
+    .radio .title{font-weight:700}
+    .radio-controls{display:flex;align-items:center;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:12px;border:0;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
+    .btn.secondary{background:#e2e8f0;color:#0f172a}
+    .btn:active{transform:translateY(1px)}
+    .pill{font-size:12px;background:#eef2ff;color:#1e3a8a;padding:6px 10px;border-radius:999px;font-weight:600}
+
+    .podcast-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid #eef2ff;border-radius:14px}
+    .podcast-item img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+
+    .list{display:flex;flex-direction:column;gap:10px}
+
+    /* Footer */
+    footer{background:#0b1220;color:#cbd5e1;padding:26px 0;margin-top:26px}
+    footer p{margin:0;font-size:14px}
+
+    /* Sticky player */
+    .sticky-player{position:fixed;left:16px;right:16px;bottom:16px;background:#0b1220;color:#fff;border-radius:16px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+    .sticky-player .info{display:flex;align-items:center;gap:10px}
+    .hide{display:none}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <!-- Substitua o src pelo seu arquivo de logo -->
+          <img src="logo.png" alt="Logo Se Liga Floripa" onerror="this.style.background='#e2e8f0'"/>
+          <div>
+            <h1>SE LIGA FLORIPA</h1>
+            <div class="tag">Portal • Rádio AO VIVO • Podcasts</div>
+          </div>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="#" class="active" data-cat="todas">Início</a>
+        <a href="#" data-cat="politica">Política</a>
+        <a href="#" data-cat="esportes">Esportes</a>
+        <a href="#" data-cat="entretenimento">Entretenimento</a>
+        <a href="#" data-cat="tempo">Tempo</a>
+        <a href="#" data-cat="local">Local</a>
+        <a href="#" data-cat="contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <!-- COLUNA ESQUERDA: NOTÍCIAS -->
+      <div>
+        <div class="card pad">
+          <div class="tools">
+            <input id="search" type="search" placeholder="Buscar notícias…" aria-label="Buscar notícias" />
+            <select id="filter">
+              <option value="todas">Todas as categorias</option>
+              <option value="politica">Política</option>
+              <option value="esportes">Esportes</option>
+              <option value="entretenimento">Entretenimento</option>
+              <option value="tempo">Tempo</option>
+              <option value="local">Local</option>
+            </select>
+            <span class="pill" id="count">0 resultados</span>
+          </div>
+          <div class="news-grid" id="newsGrid"></div>
+        </div>
+      </div>
+
+      <!-- COLUNA DIREITA: RÁDIO, CLIMA, PODCASTS, MANCHETES -->
+      <aside class="sidebar">
+        <div class="card pad">
+          <div class="radio">
+            <div class="title">Rádio Floripa — AO VIVO</div>
+            <div class="radio-controls">
+              <button class="btn" id="playBtn" aria-label="Tocar rádio">▶️ Ouvir Agora</button>
+              <button class="btn secondary" id="stopBtn" aria-label="Parar rádio">⏹️ Parar</button>
+            </div>
+            <p class="muted">Dica: mantenha esta aba aberta para continuar ouvindo enquanto navega.</p>
+            <!-- Substitua o src abaixo pelo URL do seu streaming AAC/MP3 -->
+            <audio id="radio" preload="none" src="https://stream-icy-dc.radioparadise.com/aac-320" crossorigin="anonymous"></audio>
+          </div>
+        </div>
+
+        <div class="card pad" id="weatherCard">
+          <h3>Clima Agora</h3>
+          <p id="weatherStatus">Carregando clima…</p>
+        </div>
+
+        <div class="card pad">
+          <h3>Podcasts recentes</h3>
+          <div class="list" id="podcastList"></div>
+        </div>
+
+        <div class="card pad">
+          <h3>Manchetes Rápidas</h3>
+          <ul id="headlines" style="padding-left:18px;margin:0"></ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© <span id="year"></span> Se Liga Floripa — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Player fixo -->
+  <div class="sticky-player hide" id="sticky">
+    <div class="info">
+      <strong>Rádio Floripa</strong>
+      <span id="nowPlaying" style="opacity:.8;font-size:13px">AO VIVO</span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn secondary" id="pauseSticky">Pausar</button>
+      <button class="btn" id="closeSticky">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    // ======= Dados de exemplo (troque por sua API/JSON) =======
+    const NEWS = [
+      { id:1, cat:'local',    title:'Festival na Beira-Mar agita fim de semana', text:'Shows, comida típica e arte levam mais de 20 mil pessoas ao evento.', img:'https://images.unsplash.com/photo-1523437113738-bbd3cc89fb19?q=80&w=1200&auto=format&fit=crop', time:'há 2h' },
+      { id:2, cat:'politica', title:'Eleições 2026: bastidores esquentam',       text:'Pré-candidatos intensificam agendas e alianças na capital.', img:'https://images.unsplash.com/photo-1529101091764-c3526daf38fe?q=80&w=1200&auto=format&fit=crop', time:'há 4h' },
+      { id:3, cat:'esportes', title:'Altas ondas em Joaquina atraem surfistas',  text:'Mar agitado e clima favorável marcam a temporada de verão.', img:'https://images.unsplash.com/photo-1507019403270-cca502add9a4?q=80&w=1200&auto=format&fit=crop', time:'há 1h' },
+      { id:4, cat:'entretenimento', title:'Mostra de cinema catarinense estreia', text:'Produções locais ganham destaque com sessões gratuitas.', img:'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1200&auto=format&fit=crop', time:'há 5h' },
+      { id:5, cat:'tempo',    title:'Frente fria muda o tempo na ilha',          text:'Previsão indica chuva isolada e queda de temperatura.', img:'https://images.unsplash.com/photo-1504384764586-bb4cdc1707b0?q=80&w=1200&auto=format&fit=crop', time:'há 30min' },
+      { id:6, cat:'local',    title:'Nova linha de ônibus integra bairros',      text:'Trajeto liga o Norte da Ilha ao Centro com intervalos de 15 min.', img:'https://images.unsplash.com/photo-1526948128573-703ee1aeb6fa?q=80&w=1200&auto=format&fit=crop', time:'há 3h' }
+    ];
+
+    const PODCASTS = [
+      { title:'EP 12 — Bastidores da Temporada', dur:'27:41', cover:'https://images.unsplash.com/photo-1487180144351-b8472da7d491?q=80&w=800&auto=format&fit=crop', src:'https://file-examples.com/storage/fe9d3b3dc51a8c3a3a2c1a5/2017/11/file_example_MP3_700KB.mp3' },
+      { title:'EP 11 — Radar da Semana', dur:'19:08', cover:'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=800&auto=format&fit=crop', src:'https://file-examples.com/storage/fe9d3b3dc51a8c3a3a2c1a5/2017/11/file_example_MP3_700KB.mp3' },
+      { title:'EP 10 — Entrevista Especial', dur:'34:12', cover:'https://images.unsplash.com/photo-1520975922323-c6b0648e6a62?q=80&w=800&auto=format&fit=crop', src:'https://file-examples.com/storage/fe9d3b3dc51a8c3a3a2c1a5/2017/11/file_example_MP3_700KB.mp3' }
+    ];
+
+    // ======= Utilidades =======
+    const $ = (sel, el=document) => el.querySelector(sel);
+    const $$ = (sel, el=document) => [...el.querySelectorAll(sel)];
+
+    // Render de notícias
+    function renderNews(list){
+      const grid = $('#newsGrid');
+      grid.innerHTML = '';
+      list.forEach(n=>{
+        const card = document.createElement('article');
+        card.className = 'card news-card';
+        card.innerHTML = `
+          <div class="news-thumb" style="background-image:url('${n.img}');background-size:cover;background-position:center">
+            <span class="badge">${n.cat}</span>
+          </div>
+          <div class="news-body">
+            <h3>${n.title}</h3>
+            <p>${n.text}</p>
+            <div class="meta"><span>🕒 ${n.time}</span><span>•</span><span>Floripa News</span></div>
+          </div>`;
+        grid.appendChild(card);
+      });
+      $('#count').textContent = `${list.length} resultado${list.length!==1?'s':''}`;
+
+      // Manchetes rápidas
+      const ul = $('#headlines');
+      ul.innerHTML = list.slice(0,5).map(n=>`<li>${n.title}</li>`).join('');
+    }
+
+    // Busca e filtro
+    function applyFilters(){
+      const term = $('#search').value.toLowerCase();
+      const cat = $('#filter').value;
+      const current = NEWS.filter(n=> (cat==='todas' || n.cat===cat) && (n.title.toLowerCase().includes(term) || n.text.toLowerCase().includes(term)) );
+      renderNews(current);
+    }
+
+    $('#search').addEventListener('input', applyFilters);
+    $('#filter').addEventListener('change', applyFilters);
+
+    // Navegação de categorias da barra superior
+    $('#nav').addEventListener('click', (e)=>{
+      if(e.target.matches('a[data-cat]')){
+        e.preventDefault();
+        $$('#nav a').forEach(a=>a.classList.remove('active'));
+        e.target.classList.add('active');
+        const value = e.target.dataset.cat;
+        $('#filter').value = value === 'todas' ? 'todas' : value;
+        applyFilters();
+        if(value==='contato') alert('Contato: redacao@seligafloripa.com.br');
+      }
+    });
+
+    // Rádio AO VIVO
+    const radio = $('#radio');
+    const sticky = $('#sticky');
+    $('#playBtn').onclick = ()=>{ radio.play(); sticky.classList.remove('hide'); };
+    $('#stopBtn').onclick = ()=>{ radio.pause(); radio.currentTime = 0; sticky.classList.add('hide'); };
+    $('#pauseSticky').onclick = ()=>{ if(radio.paused){ radio.play(); } else { radio.pause(); } };
+    $('#closeSticky').onclick = ()=>{ sticky.classList.add('hide'); };
+
+    // Podcasts
+    const list = $('#podcastList');
+    PODCASTS.forEach(p=>{
+      const item = document.createElement('div');
+      item.className = 'podcast-item';
+      item.innerHTML = `
+        <img src="${p.cover}" alt="Capa do episódio">
+        <div style="flex:1">
+          <strong>${p.title}</strong><div style="color:var(--muted);font-size:13px">${p.dur}</div>
+          <audio controls preload="none" src="${p.src}" style="width:100%;margin-top:6px"></audio>
+        </div>`;
+      list.appendChild(item);
+    });
+
+    // Clima via geolocalização + Open‑Meteo (sem chave)
+    async function loadWeather(){
+      const el = $('#weatherStatus');
+      try{
+        const pos = await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:7000}));
+        const {latitude, longitude} = pos.coords;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`; 
+        const r = await fetch(url);
+        const data = await r.json();
+        const cw = data.current_weather;
+        const map = {0:'Céu limpo',1:'Principalmente limpo',2:'Parcialmente nublado',3:'Nublado',45:'Nevoeiro',48:'Nevoeiro',51:'Garoa fraca',53:'Garoa',55:'Garoa forte',61:'Chuva fraca',63:'Chuva',65:'Chuva forte',80:'Aguaceiros',95:'Trovoadas'};
+        el.textContent = `${map[cw.weathercode]||'Clima'} • ${Math.round(cw.temperature)}°C • Vento ${Math.round(cw.windspeed)} km/h`;
+      }catch(e){ el.textContent = 'Não foi possível obter sua localização para o clima.' }
+    }
+
+    // Inicialização
+    (function init(){
+      renderNews(NEWS);
+      loadWeather();
+      $('#year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
